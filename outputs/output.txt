@@ -1,0 +1,740 @@
+======================================================================
+   SOIL TYPE CLASSIFICATION USING KNN — COMPLETE OUTPUT REPORT
+======================================================================
+Generated on : 2026-04-06 19:03:46
+Dataset      : dataset/soil_images/
+Total Images : 1189
+Image Size   : 64x64 pixels
+Features     : 12288 (flattened RGB)
+Classes      : 7
+Train/Test   : 951 / 238 (80% / 20%)
+Random State : 42
+
+======================================================================
+1. DATASET CLASS DISTRIBUTION
+======================================================================
+  Alluvial_Soil        :   52 images  (  4.4%)
+  Arid_Soil            :  284 images  ( 23.9%)
+  Black_Soil           :  255 images  ( 21.4%)
+  Laterite_Soil        :  219 images  ( 18.4%)
+  Mountain_Soil        :  201 images  ( 16.9%)
+  Red_Soil             :  109 images  (  9.2%)
+  Yellow_Soil          :   69 images  (  5.8%)
+  TOTAL                : 1189 images
+
+======================================================================
+2. TRAIN / TEST SPLIT PER CLASS
+======================================================================
+  Class                |  Train |   Test |  Total
+  --------------------------------------------------
+  Alluvial_Soil        |     42 |     10 |     52
+  Arid_Soil            |    227 |     57 |    284
+  Black_Soil           |    204 |     51 |    255
+  Laterite_Soil        |    175 |     44 |    219
+  Mountain_Soil        |    161 |     40 |    201
+  Red_Soil             |     87 |     22 |    109
+  Yellow_Soil          |     55 |     14 |     69
+  --------------------------------------------------
+  TOTAL                |    951 |    238 |   1189
+
+======================================================================
+3. KNN ACCURACY FOR EACH K VALUE (K = 1 to 15)
+======================================================================
+     K  |    Accuracy  |  Error Rate
+  -----------------------------------
+     1  |      0.6429  |      0.3571
+     2  |      0.5966  |      0.4034
+     3  |      0.6092  |      0.3908
+     4  |      0.6555  |      0.3445  <<<< BEST
+     5  |      0.6218  |      0.3782
+     6  |      0.6387  |      0.3613
+     7  |      0.6345  |      0.3655
+     8  |      0.6176  |      0.3824
+     9  |      0.6134  |      0.3866
+    10  |      0.6134  |      0.3866
+    11  |      0.6261  |      0.3739
+    12  |      0.6092  |      0.3908
+    13  |      0.6050  |      0.3950
+    14  |      0.6050  |      0.3950
+    15  |      0.6092  |      0.3908
+
+======================================================================
+4. FINAL MODEL EVALUATION METRICS
+======================================================================
+  Best K                     : 4
+  Training Accuracy          : 0.7560
+  Test Accuracy              : 0.6555
+  Balanced Accuracy          : 0.6358
+  Precision (Weighted)       : 0.7143
+  Recall    (Weighted)       : 0.6555
+  F1-Score  (Weighted)       : 0.6580
+  Precision (Macro)          : 0.6774
+  Recall    (Macro)          : 0.6358
+  F1-Score  (Macro)          : 0.6316
+  Precision (Micro)          : 0.6555
+  Recall    (Micro)          : 0.6555
+  F1-Score  (Micro)          : 0.6555
+  Cohen Kappa Score          : 0.5806
+  Matthews Corr. Coeff (MCC) : 0.5890
+  Log Loss                   : 5.7141
+  Misclassified Samples      : 82 / 238
+  Correctly Classified       : 156 / 238
+
+======================================================================
+5. PER-CLASS ACCURACY
+======================================================================
+  Class                |   Accuracy |  Correct |  Total
+  -------------------------------------------------------
+  Alluvial_Soil        |     0.3000 |        3 |     10
+  Arid_Soil            |     0.7193 |       41 |     57
+  Black_Soil           |     0.9216 |       47 |     51
+  Laterite_Soil        |     0.4091 |       18 |     44
+  Mountain_Soil        |     0.4250 |       17 |     40
+  Red_Soil             |     0.8182 |       18 |     22
+  Yellow_Soil          |     0.8571 |       12 |     14
+
+======================================================================
+6. DETAILED CLASSIFICATION REPORT
+======================================================================
+               precision    recall  f1-score   support
+
+Alluvial_Soil       0.14      0.30      0.19        10
+    Arid_Soil       0.53      0.72      0.61        57
+   Black_Soil       0.87      0.92      0.90        51
+Laterite_Soil       0.64      0.41      0.50        44
+Mountain_Soil       0.94      0.42      0.59        40
+     Red_Soil       0.69      0.82      0.75        22
+  Yellow_Soil       0.92      0.86      0.89        14
+
+     accuracy                           0.66       238
+    macro avg       0.68      0.64      0.63       238
+ weighted avg       0.71      0.66      0.66       238
+
+======================================================================
+7. CONFUSION MATRIX
+======================================================================
+
+  Actual \ Predicted   | Alluvial |     Arid |    Black | Laterite | Mountain |      Red |   Yellow | Total
+  --------------------------------------------------------------------------------------------------------------
+  Alluvial             |        3 |        5 |        1 |        1 |        0 |        0 |        0 |    10
+  Arid                 |        6 |       41 |        1 |        4 |        1 |        3 |        1 |    57
+  Black                |        1 |        2 |       47 |        0 |        0 |        1 |        0 |    51
+  Laterite             |        9 |       14 |        0 |       18 |        0 |        3 |        0 |    44
+  Mountain             |        2 |       15 |        4 |        2 |       17 |        0 |        0 |    40
+  Red                  |        0 |        1 |        1 |        2 |        0 |       18 |        0 |    22
+  Yellow               |        0 |        0 |        0 |        1 |        0 |        1 |       12 |    14
+  --------------------------------------------------------------------------------------------------------------
+  Predicted Total      |       21 |       78 |       54 |       28 |       18 |       26 |       13 |   238
+
+======================================================================
+8. ACTUAL vs PREDICTED — ALL TEST SAMPLES
+======================================================================
+      #  Actual Label          Predicted Label        Match
+  ------------------------------------------------------------
+      1  Black_Soil            Black_Soil               Yes
+      2  Yellow_Soil           Yellow_Soil              Yes
+      3  Mountain_Soil         Mountain_Soil            Yes
+      4  Mountain_Soil         Laterite_Soil          ** No
+      5  Mountain_Soil         Arid_Soil              ** No
+      6  Red_Soil              Black_Soil             ** No
+      7  Arid_Soil             Arid_Soil                Yes
+      8  Yellow_Soil           Yellow_Soil              Yes
+      9  Red_Soil              Red_Soil                 Yes
+     10  Black_Soil            Alluvial_Soil          ** No
+     11  Arid_Soil             Alluvial_Soil          ** No
+     12  Laterite_Soil         Laterite_Soil            Yes
+     13  Mountain_Soil         Mountain_Soil            Yes
+     14  Laterite_Soil         Laterite_Soil            Yes
+     15  Laterite_Soil         Arid_Soil              ** No
+     16  Mountain_Soil         Arid_Soil              ** No
+     17  Laterite_Soil         Red_Soil               ** No
+     18  Black_Soil            Black_Soil               Yes
+     19  Arid_Soil             Arid_Soil                Yes
+     20  Arid_Soil             Arid_Soil                Yes
+     21  Arid_Soil             Arid_Soil                Yes
+     22  Alluvial_Soil         Arid_Soil              ** No
+     23  Arid_Soil             Arid_Soil                Yes
+     24  Black_Soil            Black_Soil               Yes
+     25  Arid_Soil             Arid_Soil                Yes
+     26  Mountain_Soil         Arid_Soil              ** No
+     27  Red_Soil              Laterite_Soil          ** No
+     28  Black_Soil            Red_Soil               ** No
+     29  Mountain_Soil         Mountain_Soil            Yes
+     30  Black_Soil            Black_Soil               Yes
+     31  Laterite_Soil         Laterite_Soil            Yes
+     32  Mountain_Soil         Arid_Soil              ** No
+     33  Yellow_Soil           Yellow_Soil              Yes
+     34  Black_Soil            Black_Soil               Yes
+     35  Alluvial_Soil         Arid_Soil              ** No
+     36  Mountain_Soil         Mountain_Soil            Yes
+     37  Black_Soil            Black_Soil               Yes
+     38  Arid_Soil             Arid_Soil                Yes
+     39  Alluvial_Soil         Arid_Soil              ** No
+     40  Yellow_Soil           Yellow_Soil              Yes
+     41  Laterite_Soil         Arid_Soil              ** No
+     42  Arid_Soil             Alluvial_Soil          ** No
+     43  Arid_Soil             Arid_Soil                Yes
+     44  Arid_Soil             Arid_Soil                Yes
+     45  Arid_Soil             Arid_Soil                Yes
+     46  Red_Soil              Red_Soil                 Yes
+     47  Black_Soil            Black_Soil               Yes
+     48  Arid_Soil             Arid_Soil                Yes
+     49  Mountain_Soil         Mountain_Soil            Yes
+     50  Arid_Soil             Arid_Soil                Yes
+     51  Mountain_Soil         Mountain_Soil            Yes
+     52  Arid_Soil             Arid_Soil                Yes
+     53  Yellow_Soil           Red_Soil               ** No
+     54  Arid_Soil             Arid_Soil                Yes
+     55  Black_Soil            Black_Soil               Yes
+     56  Black_Soil            Black_Soil               Yes
+     57  Arid_Soil             Alluvial_Soil          ** No
+     58  Arid_Soil             Black_Soil             ** No
+     59  Laterite_Soil         Laterite_Soil            Yes
+     60  Laterite_Soil         Arid_Soil              ** No
+     61  Arid_Soil             Arid_Soil                Yes
+     62  Arid_Soil             Laterite_Soil          ** No
+     63  Black_Soil            Black_Soil               Yes
+     64  Yellow_Soil           Yellow_Soil              Yes
+     65  Black_Soil            Black_Soil               Yes
+     66  Mountain_Soil         Mountain_Soil            Yes
+     67  Laterite_Soil         Laterite_Soil            Yes
+     68  Arid_Soil             Arid_Soil                Yes
+     69  Black_Soil            Black_Soil               Yes
+     70  Arid_Soil             Red_Soil               ** No
+     71  Laterite_Soil         Arid_Soil              ** No
+     72  Mountain_Soil         Arid_Soil              ** No
+     73  Laterite_Soil         Arid_Soil              ** No
+     74  Laterite_Soil         Laterite_Soil            Yes
+     75  Mountain_Soil         Mountain_Soil            Yes
+     76  Black_Soil            Black_Soil               Yes
+     77  Arid_Soil             Laterite_Soil          ** No
+     78  Black_Soil            Black_Soil               Yes
+     79  Mountain_Soil         Mountain_Soil            Yes
+     80  Mountain_Soil         Mountain_Soil            Yes
+     81  Mountain_Soil         Alluvial_Soil          ** No
+     82  Black_Soil            Black_Soil               Yes
+     83  Laterite_Soil         Alluvial_Soil          ** No
+     84  Black_Soil            Black_Soil               Yes
+     85  Mountain_Soil         Mountain_Soil            Yes
+     86  Yellow_Soil           Yellow_Soil              Yes
+     87  Alluvial_Soil         Alluvial_Soil            Yes
+     88  Laterite_Soil         Arid_Soil              ** No
+     89  Red_Soil              Red_Soil                 Yes
+     90  Black_Soil            Black_Soil               Yes
+     91  Laterite_Soil         Alluvial_Soil          ** No
+     92  Arid_Soil             Arid_Soil                Yes
+     93  Red_Soil              Red_Soil                 Yes
+     94  Black_Soil            Black_Soil               Yes
+     95  Yellow_Soil           Yellow_Soil              Yes
+     96  Alluvial_Soil         Alluvial_Soil            Yes
+     97  Black_Soil            Black_Soil               Yes
+     98  Alluvial_Soil         Arid_Soil              ** No
+     99  Black_Soil            Black_Soil               Yes
+    100  Black_Soil            Black_Soil               Yes
+    101  Mountain_Soil         Arid_Soil              ** No
+    102  Black_Soil            Black_Soil               Yes
+    103  Arid_Soil             Arid_Soil                Yes
+    104  Mountain_Soil         Arid_Soil              ** No
+    105  Black_Soil            Black_Soil               Yes
+    106  Mountain_Soil         Black_Soil             ** No
+    107  Laterite_Soil         Laterite_Soil            Yes
+    108  Laterite_Soil         Laterite_Soil            Yes
+    109  Red_Soil              Red_Soil                 Yes
+    110  Laterite_Soil         Laterite_Soil            Yes
+    111  Arid_Soil             Arid_Soil                Yes
+    112  Black_Soil            Black_Soil               Yes
+    113  Black_Soil            Black_Soil               Yes
+    114  Black_Soil            Black_Soil               Yes
+    115  Arid_Soil             Alluvial_Soil          ** No
+    116  Yellow_Soil           Yellow_Soil              Yes
+    117  Red_Soil              Red_Soil                 Yes
+    118  Arid_Soil             Arid_Soil                Yes
+    119  Arid_Soil             Arid_Soil                Yes
+    120  Black_Soil            Black_Soil               Yes
+    121  Mountain_Soil         Mountain_Soil            Yes
+    122  Mountain_Soil         Arid_Soil              ** No
+    123  Arid_Soil             Arid_Soil                Yes
+    124  Mountain_Soil         Mountain_Soil            Yes
+    125  Red_Soil              Arid_Soil              ** No
+    126  Laterite_Soil         Arid_Soil              ** No
+    127  Arid_Soil             Arid_Soil                Yes
+    128  Laterite_Soil         Alluvial_Soil          ** No
+    129  Mountain_Soil         Black_Soil             ** No
+    130  Mountain_Soil         Laterite_Soil          ** No
+    131  Arid_Soil             Alluvial_Soil          ** No
+    132  Red_Soil              Red_Soil                 Yes
+    133  Mountain_Soil         Black_Soil             ** No
+    134  Mountain_Soil         Arid_Soil              ** No
+    135  Laterite_Soil         Arid_Soil              ** No
+    136  Black_Soil            Black_Soil               Yes
+    137  Mountain_Soil         Mountain_Soil            Yes
+    138  Arid_Soil             Arid_Soil                Yes
+    139  Black_Soil            Black_Soil               Yes
+    140  Red_Soil              Red_Soil                 Yes
+    141  Arid_Soil             Arid_Soil                Yes
+    142  Yellow_Soil           Yellow_Soil              Yes
+    143  Yellow_Soil           Yellow_Soil              Yes
+    144  Black_Soil            Black_Soil               Yes
+    145  Arid_Soil             Arid_Soil                Yes
+    146  Black_Soil            Black_Soil               Yes
+    147  Mountain_Soil         Arid_Soil              ** No
+    148  Laterite_Soil         Laterite_Soil            Yes
+    149  Laterite_Soil         Laterite_Soil            Yes
+    150  Alluvial_Soil         Alluvial_Soil            Yes
+    151  Red_Soil              Red_Soil                 Yes
+    152  Alluvial_Soil         Black_Soil             ** No
+    153  Arid_Soil             Laterite_Soil          ** No
+    154  Laterite_Soil         Laterite_Soil            Yes
+    155  Red_Soil              Red_Soil                 Yes
+    156  Mountain_Soil         Arid_Soil              ** No
+    157  Laterite_Soil         Laterite_Soil            Yes
+    158  Laterite_Soil         Arid_Soil              ** No
+    159  Mountain_Soil         Arid_Soil              ** No
+    160  Red_Soil              Red_Soil                 Yes
+    161  Red_Soil              Red_Soil                 Yes
+    162  Mountain_Soil         Mountain_Soil            Yes
+    163  Laterite_Soil         Laterite_Soil            Yes
+    164  Laterite_Soil         Laterite_Soil            Yes
+    165  Arid_Soil             Mountain_Soil          ** No
+    166  Mountain_Soil         Mountain_Soil            Yes
+    167  Black_Soil            Black_Soil               Yes
+    168  Black_Soil            Black_Soil               Yes
+    169  Red_Soil              Red_Soil                 Yes
+    170  Arid_Soil             Arid_Soil                Yes
+    171  Mountain_Soil         Arid_Soil              ** No
+    172  Arid_Soil             Alluvial_Soil          ** No
+    173  Black_Soil            Black_Soil               Yes
+    174  Laterite_Soil         Red_Soil               ** No
+    175  Red_Soil              Red_Soil                 Yes
+    176  Arid_Soil             Arid_Soil                Yes
+    177  Black_Soil            Black_Soil               Yes
+    178  Red_Soil              Laterite_Soil          ** No
+    179  Black_Soil            Black_Soil               Yes
+    180  Alluvial_Soil         Laterite_Soil          ** No
+    181  Black_Soil            Black_Soil               Yes
+    182  Black_Soil            Arid_Soil              ** No
+    183  Black_Soil            Black_Soil               Yes
+    184  Laterite_Soil         Arid_Soil              ** No
+    185  Black_Soil            Black_Soil               Yes
+    186  Mountain_Soil         Mountain_Soil            Yes
+    187  Alluvial_Soil         Arid_Soil              ** No
+    188  Laterite_Soil         Alluvial_Soil          ** No
+    189  Laterite_Soil         Laterite_Soil            Yes
+    190  Mountain_Soil         Black_Soil             ** No
+    191  Black_Soil            Black_Soil               Yes
+    192  Laterite_Soil         Laterite_Soil            Yes
+    193  Laterite_Soil         Alluvial_Soil          ** No
+    194  Arid_Soil             Arid_Soil                Yes
+    195  Laterite_Soil         Arid_Soil              ** No
+    196  Laterite_Soil         Laterite_Soil            Yes
+    197  Arid_Soil             Red_Soil               ** No
+    198  Arid_Soil             Arid_Soil                Yes
+    199  Red_Soil              Red_Soil                 Yes
+    200  Mountain_Soil         Arid_Soil              ** No
+    201  Laterite_Soil         Red_Soil               ** No
+    202  Black_Soil            Black_Soil               Yes
+    203  Arid_Soil             Yellow_Soil            ** No
+    204  Arid_Soil             Arid_Soil                Yes
+    205  Laterite_Soil         Arid_Soil              ** No
+    206  Red_Soil              Red_Soil                 Yes
+    207  Black_Soil            Arid_Soil              ** No
+    208  Yellow_Soil           Laterite_Soil          ** No
+    209  Arid_Soil             Red_Soil               ** No
+    210  Red_Soil              Red_Soil                 Yes
+    211  Arid_Soil             Laterite_Soil          ** No
+    212  Arid_Soil             Arid_Soil                Yes
+    213  Laterite_Soil         Arid_Soil              ** No
+    214  Laterite_Soil         Alluvial_Soil          ** No
+    215  Black_Soil            Black_Soil               Yes
+    216  Arid_Soil             Arid_Soil                Yes
+    217  Black_Soil            Black_Soil               Yes
+    218  Black_Soil            Black_Soil               Yes
+    219  Laterite_Soil         Alluvial_Soil          ** No
+    220  Arid_Soil             Arid_Soil                Yes
+    221  Mountain_Soil         Alluvial_Soil          ** No
+    222  Laterite_Soil         Arid_Soil              ** No
+    223  Black_Soil            Black_Soil               Yes
+    224  Arid_Soil             Arid_Soil                Yes
+    225  Black_Soil            Black_Soil               Yes
+    226  Black_Soil            Black_Soil               Yes
+    227  Mountain_Soil         Arid_Soil              ** No
+    228  Arid_Soil             Arid_Soil                Yes
+    229  Arid_Soil             Arid_Soil                Yes
+    230  Yellow_Soil           Yellow_Soil              Yes
+    231  Arid_Soil             Arid_Soil                Yes
+    232  Red_Soil              Red_Soil                 Yes
+    233  Arid_Soil             Arid_Soil                Yes
+    234  Arid_Soil             Arid_Soil                Yes
+    235  Yellow_Soil           Yellow_Soil              Yes
+    236  Laterite_Soil         Alluvial_Soil          ** No
+    237  Arid_Soil             Arid_Soil                Yes
+    238  Laterite_Soil         Alluvial_Soil          ** No
+  ------------------------------------------------------------
+  Correct: 156  |  Wrong: 82  |  Total: 238
+
+======================================================================
+9. MISCLASSIFIED SAMPLES ONLY
+======================================================================
+      #  Test Idx  Actual                Predicted           
+  ------------------------------------------------------------
+      1         4  Mountain_Soil         Laterite_Soil       
+      2         5  Mountain_Soil         Arid_Soil           
+      3         6  Red_Soil              Black_Soil          
+      4        10  Black_Soil            Alluvial_Soil       
+      5        11  Arid_Soil             Alluvial_Soil       
+      6        15  Laterite_Soil         Arid_Soil           
+      7        16  Mountain_Soil         Arid_Soil           
+      8        17  Laterite_Soil         Red_Soil            
+      9        22  Alluvial_Soil         Arid_Soil           
+     10        26  Mountain_Soil         Arid_Soil           
+     11        27  Red_Soil              Laterite_Soil       
+     12        28  Black_Soil            Red_Soil            
+     13        32  Mountain_Soil         Arid_Soil           
+     14        35  Alluvial_Soil         Arid_Soil           
+     15        39  Alluvial_Soil         Arid_Soil           
+     16        41  Laterite_Soil         Arid_Soil           
+     17        42  Arid_Soil             Alluvial_Soil       
+     18        53  Yellow_Soil           Red_Soil            
+     19        57  Arid_Soil             Alluvial_Soil       
+     20        58  Arid_Soil             Black_Soil          
+     21        60  Laterite_Soil         Arid_Soil           
+     22        62  Arid_Soil             Laterite_Soil       
+     23        70  Arid_Soil             Red_Soil            
+     24        71  Laterite_Soil         Arid_Soil           
+     25        72  Mountain_Soil         Arid_Soil           
+     26        73  Laterite_Soil         Arid_Soil           
+     27        77  Arid_Soil             Laterite_Soil       
+     28        81  Mountain_Soil         Alluvial_Soil       
+     29        83  Laterite_Soil         Alluvial_Soil       
+     30        88  Laterite_Soil         Arid_Soil           
+     31        91  Laterite_Soil         Alluvial_Soil       
+     32        98  Alluvial_Soil         Arid_Soil           
+     33       101  Mountain_Soil         Arid_Soil           
+     34       104  Mountain_Soil         Arid_Soil           
+     35       106  Mountain_Soil         Black_Soil          
+     36       115  Arid_Soil             Alluvial_Soil       
+     37       122  Mountain_Soil         Arid_Soil           
+     38       125  Red_Soil              Arid_Soil           
+     39       126  Laterite_Soil         Arid_Soil           
+     40       128  Laterite_Soil         Alluvial_Soil       
+     41       129  Mountain_Soil         Black_Soil          
+     42       130  Mountain_Soil         Laterite_Soil       
+     43       131  Arid_Soil             Alluvial_Soil       
+     44       133  Mountain_Soil         Black_Soil          
+     45       134  Mountain_Soil         Arid_Soil           
+     46       135  Laterite_Soil         Arid_Soil           
+     47       147  Mountain_Soil         Arid_Soil           
+     48       152  Alluvial_Soil         Black_Soil          
+     49       153  Arid_Soil             Laterite_Soil       
+     50       156  Mountain_Soil         Arid_Soil           
+     51       158  Laterite_Soil         Arid_Soil           
+     52       159  Mountain_Soil         Arid_Soil           
+     53       165  Arid_Soil             Mountain_Soil       
+     54       171  Mountain_Soil         Arid_Soil           
+     55       172  Arid_Soil             Alluvial_Soil       
+     56       174  Laterite_Soil         Red_Soil            
+     57       178  Red_Soil              Laterite_Soil       
+     58       180  Alluvial_Soil         Laterite_Soil       
+     59       182  Black_Soil            Arid_Soil           
+     60       184  Laterite_Soil         Arid_Soil           
+     61       187  Alluvial_Soil         Arid_Soil           
+     62       188  Laterite_Soil         Alluvial_Soil       
+     63       190  Mountain_Soil         Black_Soil          
+     64       193  Laterite_Soil         Alluvial_Soil       
+     65       195  Laterite_Soil         Arid_Soil           
+     66       197  Arid_Soil             Red_Soil            
+     67       200  Mountain_Soil         Arid_Soil           
+     68       201  Laterite_Soil         Red_Soil            
+     69       203  Arid_Soil             Yellow_Soil         
+     70       205  Laterite_Soil         Arid_Soil           
+     71       207  Black_Soil            Arid_Soil           
+     72       208  Yellow_Soil           Laterite_Soil       
+     73       209  Arid_Soil             Red_Soil            
+     74       211  Arid_Soil             Laterite_Soil       
+     75       213  Laterite_Soil         Arid_Soil           
+     76       214  Laterite_Soil         Alluvial_Soil       
+     77       219  Laterite_Soil         Alluvial_Soil       
+     78       221  Mountain_Soil         Alluvial_Soil       
+     79       222  Laterite_Soil         Arid_Soil           
+     80       227  Mountain_Soil         Arid_Soil           
+     81       236  Laterite_Soil         Alluvial_Soil       
+     82       238  Laterite_Soil         Alluvial_Soil       
+  ------------------------------------------------------------
+  Total misclassified: 82
+
+======================================================================
+10. PREDICTION CONFIDENCE (TOP PROBABILITY PER SAMPLE)
+======================================================================
+      #  Actual                Predicted             Confidence  Correct
+  ------------------------------------------------------------------------
+      1  Black_Soil            Black_Soil                0.7500      Yes
+      2  Yellow_Soil           Yellow_Soil               1.0000      Yes
+      3  Mountain_Soil         Mountain_Soil             0.5000      Yes
+      4  Mountain_Soil         Laterite_Soil             0.7500    ** No
+      5  Mountain_Soil         Arid_Soil                 0.7500    ** No
+      6  Red_Soil              Black_Soil                0.2500    ** No
+      7  Arid_Soil             Arid_Soil                 0.5000      Yes
+      8  Yellow_Soil           Yellow_Soil               1.0000      Yes
+      9  Red_Soil              Red_Soil                  1.0000      Yes
+     10  Black_Soil            Alluvial_Soil             0.2500    ** No
+     11  Arid_Soil             Alluvial_Soil             0.7500    ** No
+     12  Laterite_Soil         Laterite_Soil             0.5000      Yes
+     13  Mountain_Soil         Mountain_Soil             0.5000      Yes
+     14  Laterite_Soil         Laterite_Soil             0.7500      Yes
+     15  Laterite_Soil         Arid_Soil                 0.5000    ** No
+     16  Mountain_Soil         Arid_Soil                 0.7500    ** No
+     17  Laterite_Soil         Red_Soil                  1.0000    ** No
+     18  Black_Soil            Black_Soil                1.0000      Yes
+     19  Arid_Soil             Arid_Soil                 0.5000      Yes
+     20  Arid_Soil             Arid_Soil                 0.7500      Yes
+     21  Arid_Soil             Arid_Soil                 0.5000      Yes
+     22  Alluvial_Soil         Arid_Soil                 1.0000    ** No
+     23  Arid_Soil             Arid_Soil                 0.7500      Yes
+     24  Black_Soil            Black_Soil                1.0000      Yes
+     25  Arid_Soil             Arid_Soil                 1.0000      Yes
+     26  Mountain_Soil         Arid_Soil                 0.5000    ** No
+     27  Red_Soil              Laterite_Soil             0.5000    ** No
+     28  Black_Soil            Red_Soil                  0.5000    ** No
+     29  Mountain_Soil         Mountain_Soil             1.0000      Yes
+     30  Black_Soil            Black_Soil                1.0000      Yes
+     31  Laterite_Soil         Laterite_Soil             0.5000      Yes
+     32  Mountain_Soil         Arid_Soil                 1.0000    ** No
+     33  Yellow_Soil           Yellow_Soil               0.7500      Yes
+     34  Black_Soil            Black_Soil                0.7500      Yes
+     35  Alluvial_Soil         Arid_Soil                 0.7500    ** No
+     36  Mountain_Soil         Mountain_Soil             0.7500      Yes
+     37  Black_Soil            Black_Soil                1.0000      Yes
+     38  Arid_Soil             Arid_Soil                 0.7500      Yes
+     39  Alluvial_Soil         Arid_Soil                 0.5000    ** No
+     40  Yellow_Soil           Yellow_Soil               1.0000      Yes
+     41  Laterite_Soil         Arid_Soil                 0.7500    ** No
+     42  Arid_Soil             Alluvial_Soil             1.0000    ** No
+     43  Arid_Soil             Arid_Soil                 1.0000      Yes
+     44  Arid_Soil             Arid_Soil                 0.5000      Yes
+     45  Arid_Soil             Arid_Soil                 0.7500      Yes
+     46  Red_Soil              Red_Soil                  1.0000      Yes
+     47  Black_Soil            Black_Soil                0.7500      Yes
+     48  Arid_Soil             Arid_Soil                 1.0000      Yes
+     49  Mountain_Soil         Mountain_Soil             0.7500      Yes
+     50  Arid_Soil             Arid_Soil                 0.7500      Yes
+     51  Mountain_Soil         Mountain_Soil             0.5000      Yes
+     52  Arid_Soil             Arid_Soil                 1.0000      Yes
+     53  Yellow_Soil           Red_Soil                  0.7500    ** No
+     54  Arid_Soil             Arid_Soil                 0.2500      Yes
+     55  Black_Soil            Black_Soil                0.7500      Yes
+     56  Black_Soil            Black_Soil                1.0000      Yes
+     57  Arid_Soil             Alluvial_Soil             0.2500    ** No
+     58  Arid_Soil             Black_Soil                0.5000    ** No
+     59  Laterite_Soil         Laterite_Soil             0.7500      Yes
+     60  Laterite_Soil         Arid_Soil                 0.7500    ** No
+     61  Arid_Soil             Arid_Soil                 0.5000      Yes
+     62  Arid_Soil             Laterite_Soil             0.7500    ** No
+     63  Black_Soil            Black_Soil                1.0000      Yes
+     64  Yellow_Soil           Yellow_Soil               1.0000      Yes
+     65  Black_Soil            Black_Soil                1.0000      Yes
+     66  Mountain_Soil         Mountain_Soil             0.7500      Yes
+     67  Laterite_Soil         Laterite_Soil             0.7500      Yes
+     68  Arid_Soil             Arid_Soil                 0.5000      Yes
+     69  Black_Soil            Black_Soil                0.5000      Yes
+     70  Arid_Soil             Red_Soil                  0.5000    ** No
+     71  Laterite_Soil         Arid_Soil                 0.5000    ** No
+     72  Mountain_Soil         Arid_Soil                 0.5000    ** No
+     73  Laterite_Soil         Arid_Soil                 0.5000    ** No
+     74  Laterite_Soil         Laterite_Soil             0.5000      Yes
+     75  Mountain_Soil         Mountain_Soil             0.7500      Yes
+     76  Black_Soil            Black_Soil                1.0000      Yes
+     77  Arid_Soil             Laterite_Soil             0.5000    ** No
+     78  Black_Soil            Black_Soil                0.5000      Yes
+     79  Mountain_Soil         Mountain_Soil             0.7500      Yes
+     80  Mountain_Soil         Mountain_Soil             0.5000      Yes
+     81  Mountain_Soil         Alluvial_Soil             0.2500    ** No
+     82  Black_Soil            Black_Soil                1.0000      Yes
+     83  Laterite_Soil         Alluvial_Soil             0.2500    ** No
+     84  Black_Soil            Black_Soil                0.7500      Yes
+     85  Mountain_Soil         Mountain_Soil             0.7500      Yes
+     86  Yellow_Soil           Yellow_Soil               1.0000      Yes
+     87  Alluvial_Soil         Alluvial_Soil             0.5000      Yes
+     88  Laterite_Soil         Arid_Soil                 0.5000    ** No
+     89  Red_Soil              Red_Soil                  1.0000      Yes
+     90  Black_Soil            Black_Soil                1.0000      Yes
+     91  Laterite_Soil         Alluvial_Soil             0.5000    ** No
+     92  Arid_Soil             Arid_Soil                 0.7500      Yes
+     93  Red_Soil              Red_Soil                  1.0000      Yes
+     94  Black_Soil            Black_Soil                0.5000      Yes
+     95  Yellow_Soil           Yellow_Soil               1.0000      Yes
+     96  Alluvial_Soil         Alluvial_Soil             0.7500      Yes
+     97  Black_Soil            Black_Soil                1.0000      Yes
+     98  Alluvial_Soil         Arid_Soil                 0.7500    ** No
+     99  Black_Soil            Black_Soil                1.0000      Yes
+    100  Black_Soil            Black_Soil                1.0000      Yes
+    101  Mountain_Soil         Arid_Soil                 0.5000    ** No
+    102  Black_Soil            Black_Soil                1.0000      Yes
+    103  Arid_Soil             Arid_Soil                 0.7500      Yes
+    104  Mountain_Soil         Arid_Soil                 0.7500    ** No
+    105  Black_Soil            Black_Soil                1.0000      Yes
+    106  Mountain_Soil         Black_Soil                0.7500    ** No
+    107  Laterite_Soil         Laterite_Soil             0.5000      Yes
+    108  Laterite_Soil         Laterite_Soil             0.5000      Yes
+    109  Red_Soil              Red_Soil                  1.0000      Yes
+    110  Laterite_Soil         Laterite_Soil             0.7500      Yes
+    111  Arid_Soil             Arid_Soil                 1.0000      Yes
+    112  Black_Soil            Black_Soil                0.5000      Yes
+    113  Black_Soil            Black_Soil                1.0000      Yes
+    114  Black_Soil            Black_Soil                0.5000      Yes
+    115  Arid_Soil             Alluvial_Soil             0.7500    ** No
+    116  Yellow_Soil           Yellow_Soil               0.7500      Yes
+    117  Red_Soil              Red_Soil                  0.7500      Yes
+    118  Arid_Soil             Arid_Soil                 0.7500      Yes
+    119  Arid_Soil             Arid_Soil                 1.0000      Yes
+    120  Black_Soil            Black_Soil                1.0000      Yes
+    121  Mountain_Soil         Mountain_Soil             0.7500      Yes
+    122  Mountain_Soil         Arid_Soil                 0.5000    ** No
+    123  Arid_Soil             Arid_Soil                 0.7500      Yes
+    124  Mountain_Soil         Mountain_Soil             0.7500      Yes
+    125  Red_Soil              Arid_Soil                 0.5000    ** No
+    126  Laterite_Soil         Arid_Soil                 0.5000    ** No
+    127  Arid_Soil             Arid_Soil                 0.5000      Yes
+    128  Laterite_Soil         Alluvial_Soil             0.7500    ** No
+    129  Mountain_Soil         Black_Soil                0.7500    ** No
+    130  Mountain_Soil         Laterite_Soil             0.5000    ** No
+    131  Arid_Soil             Alluvial_Soil             0.5000    ** No
+    132  Red_Soil              Red_Soil                  0.7500      Yes
+    133  Mountain_Soil         Black_Soil                0.7500    ** No
+    134  Mountain_Soil         Arid_Soil                 0.5000    ** No
+    135  Laterite_Soil         Arid_Soil                 0.5000    ** No
+    136  Black_Soil            Black_Soil                1.0000      Yes
+    137  Mountain_Soil         Mountain_Soil             0.5000      Yes
+    138  Arid_Soil             Arid_Soil                 0.5000      Yes
+    139  Black_Soil            Black_Soil                0.7500      Yes
+    140  Red_Soil              Red_Soil                  1.0000      Yes
+    141  Arid_Soil             Arid_Soil                 1.0000      Yes
+    142  Yellow_Soil           Yellow_Soil               0.7500      Yes
+    143  Yellow_Soil           Yellow_Soil               1.0000      Yes
+    144  Black_Soil            Black_Soil                0.7500      Yes
+    145  Arid_Soil             Arid_Soil                 1.0000      Yes
+    146  Black_Soil            Black_Soil                1.0000      Yes
+    147  Mountain_Soil         Arid_Soil                 0.5000    ** No
+    148  Laterite_Soil         Laterite_Soil             0.5000      Yes
+    149  Laterite_Soil         Laterite_Soil             0.7500      Yes
+    150  Alluvial_Soil         Alluvial_Soil             0.2500      Yes
+    151  Red_Soil              Red_Soil                  1.0000      Yes
+    152  Alluvial_Soil         Black_Soil                0.5000    ** No
+    153  Arid_Soil             Laterite_Soil             0.7500    ** No
+    154  Laterite_Soil         Laterite_Soil             0.7500      Yes
+    155  Red_Soil              Red_Soil                  1.0000      Yes
+    156  Mountain_Soil         Arid_Soil                 0.5000    ** No
+    157  Laterite_Soil         Laterite_Soil             1.0000      Yes
+    158  Laterite_Soil         Arid_Soil                 0.5000    ** No
+    159  Mountain_Soil         Arid_Soil                 1.0000    ** No
+    160  Red_Soil              Red_Soil                  0.7500      Yes
+    161  Red_Soil              Red_Soil                  1.0000      Yes
+    162  Mountain_Soil         Mountain_Soil             1.0000      Yes
+    163  Laterite_Soil         Laterite_Soil             0.7500      Yes
+    164  Laterite_Soil         Laterite_Soil             0.7500      Yes
+    165  Arid_Soil             Mountain_Soil             1.0000    ** No
+    166  Mountain_Soil         Mountain_Soil             0.7500      Yes
+    167  Black_Soil            Black_Soil                1.0000      Yes
+    168  Black_Soil            Black_Soil                1.0000      Yes
+    169  Red_Soil              Red_Soil                  1.0000      Yes
+    170  Arid_Soil             Arid_Soil                 0.5000      Yes
+    171  Mountain_Soil         Arid_Soil                 1.0000    ** No
+    172  Arid_Soil             Alluvial_Soil             0.5000    ** No
+    173  Black_Soil            Black_Soil                0.7500      Yes
+    174  Laterite_Soil         Red_Soil                  0.7500    ** No
+    175  Red_Soil              Red_Soil                  1.0000      Yes
+    176  Arid_Soil             Arid_Soil                 0.7500      Yes
+    177  Black_Soil            Black_Soil                1.0000      Yes
+    178  Red_Soil              Laterite_Soil             0.5000    ** No
+    179  Black_Soil            Black_Soil                1.0000      Yes
+    180  Alluvial_Soil         Laterite_Soil             0.7500    ** No
+    181  Black_Soil            Black_Soil                1.0000      Yes
+    182  Black_Soil            Arid_Soil                 1.0000    ** No
+    183  Black_Soil            Black_Soil                0.7500      Yes
+    184  Laterite_Soil         Arid_Soil                 0.5000    ** No
+    185  Black_Soil            Black_Soil                1.0000      Yes
+    186  Mountain_Soil         Mountain_Soil             0.5000      Yes
+    187  Alluvial_Soil         Arid_Soil                 1.0000    ** No
+    188  Laterite_Soil         Alluvial_Soil             0.5000    ** No
+    189  Laterite_Soil         Laterite_Soil             0.7500      Yes
+    190  Mountain_Soil         Black_Soil                0.7500    ** No
+    191  Black_Soil            Black_Soil                1.0000      Yes
+    192  Laterite_Soil         Laterite_Soil             0.7500      Yes
+    193  Laterite_Soil         Alluvial_Soil             0.5000    ** No
+    194  Arid_Soil             Arid_Soil                 1.0000      Yes
+    195  Laterite_Soil         Arid_Soil                 0.7500    ** No
+    196  Laterite_Soil         Laterite_Soil             0.5000      Yes
+    197  Arid_Soil             Red_Soil                  0.5000    ** No
+    198  Arid_Soil             Arid_Soil                 0.7500      Yes
+    199  Red_Soil              Red_Soil                  0.7500      Yes
+    200  Mountain_Soil         Arid_Soil                 0.5000    ** No
+    201  Laterite_Soil         Red_Soil                  0.5000    ** No
+    202  Black_Soil            Black_Soil                1.0000      Yes
+    203  Arid_Soil             Yellow_Soil               0.7500    ** No
+    204  Arid_Soil             Arid_Soil                 0.7500      Yes
+    205  Laterite_Soil         Arid_Soil                 0.7500    ** No
+    206  Red_Soil              Red_Soil                  1.0000      Yes
+    207  Black_Soil            Arid_Soil                 0.5000    ** No
+    208  Yellow_Soil           Laterite_Soil             0.5000    ** No
+    209  Arid_Soil             Red_Soil                  0.7500    ** No
+    210  Red_Soil              Red_Soil                  1.0000      Yes
+    211  Arid_Soil             Laterite_Soil             0.7500    ** No
+    212  Arid_Soil             Arid_Soil                 0.5000      Yes
+    213  Laterite_Soil         Arid_Soil                 0.5000    ** No
+    214  Laterite_Soil         Alluvial_Soil             1.0000    ** No
+    215  Black_Soil            Black_Soil                1.0000      Yes
+    216  Arid_Soil             Arid_Soil                 0.7500      Yes
+    217  Black_Soil            Black_Soil                1.0000      Yes
+    218  Black_Soil            Black_Soil                0.7500      Yes
+    219  Laterite_Soil         Alluvial_Soil             0.2500    ** No
+    220  Arid_Soil             Arid_Soil                 0.5000      Yes
+    221  Mountain_Soil         Alluvial_Soil             0.5000    ** No
+    222  Laterite_Soil         Arid_Soil                 1.0000    ** No
+    223  Black_Soil            Black_Soil                1.0000      Yes
+    224  Arid_Soil             Arid_Soil                 1.0000      Yes
+    225  Black_Soil            Black_Soil                1.0000      Yes
+    226  Black_Soil            Black_Soil                1.0000      Yes
+    227  Mountain_Soil         Arid_Soil                 0.5000    ** No
+    228  Arid_Soil             Arid_Soil                 0.5000      Yes
+    229  Arid_Soil             Arid_Soil                 0.7500      Yes
+    230  Yellow_Soil           Yellow_Soil               1.0000      Yes
+    231  Arid_Soil             Arid_Soil                 1.0000      Yes
+    232  Red_Soil              Red_Soil                  1.0000      Yes
+    233  Arid_Soil             Arid_Soil                 0.7500      Yes
+    234  Arid_Soil             Arid_Soil                 1.0000      Yes
+    235  Yellow_Soil           Yellow_Soil               0.7500      Yes
+    236  Laterite_Soil         Alluvial_Soil             0.5000    ** No
+    237  Arid_Soil             Arid_Soil                 0.5000      Yes
+    238  Laterite_Soil         Alluvial_Soil             0.7500    ** No
+  ------------------------------------------------------------------------
+  Average Confidence : 0.7426
+  Min Confidence     : 0.2500
+  Max Confidence     : 1.0000
+
+======================================================================
+11. SUMMARY
+======================================================================
+  Algorithm              : K-Nearest Neighbors (KNN)
+  Distance Metric        : Euclidean
+  Best K                 : 4
+  Total Images           : 1189
+  Train / Test           : 951 / 238
+  Training Accuracy      : 0.7560 (75.60%)
+  Test Accuracy          : 0.6555 (65.55%)
+  Overfit Gap            : 0.1006
+  Weighted F1-Score      : 0.6580
+  Cohen Kappa            : 0.5806
+  MCC                    : 0.5890
+  Avg Prediction Conf.   : 0.7426
+  Correctly Classified   : 156 / 238
+  Misclassified          : 82 / 238
+
+  Output files saved in: outputs/
+    - class_distribution.png
+    - knn_accuracy_vs_k.png
+    - confusion_matrix.png
+    - sample_predictions.png
+    - output.txt (this file)
+
+======================================================================
+                         END OF REPORT
+======================================================================
